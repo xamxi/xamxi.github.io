@@ -41,9 +41,14 @@
     background:rgba(20,11,42,.45);border:1px solid var(--gline);backdrop-filter:blur(6px);font-weight:600;font-size:15px}
   .hero .date i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
   .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;z-index:1}
-  .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:var(--mist);font-size:12px;letter-spacing:3px;
-    text-transform:uppercase;text-decoration:none;opacity:.8;animation:bob 2s ease-in-out infinite}
-  @keyframes bob{50%{transform:translate(-50%,6px)}}
+  .scroll{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);z-index:3;width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;color:var(--mist);text-decoration:none;background:rgba(255,255,255,.08);
+    border:1px solid rgba(201,184,245,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    animation:bob 2s ease-in-out infinite;transition:opacity .3s,background .2s}
+  .scroll:hover{background:rgba(255,255,255,.16)}
+  .scroll svg{width:22px;height:22px}
+  .scroll.hide{opacity:0;pointer-events:none}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
 
   /* ---------- LAYOUT ---------- */
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
@@ -56,7 +61,7 @@
   .reveal.in{opacity:1;transform:none}
 
   /* ---------- BOARDING PASS ---------- */
-  .pass{display:grid;grid-template-columns:1fr 210px;background:var(--mist);color:var(--deep);border-radius:22px;position:relative;
+  .pass{scroll-margin-top:24px;display:grid;grid-template-columns:1fr 210px;background:var(--mist);color:var(--deep);border-radius:22px;position:relative;
     box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);overflow:hidden;margin-top:-90px;z-index:5}
   .pass .main{padding:26px 30px 24px;position:relative}
   .pass .stub{padding:26px 22px;border-left:2px dashed #b9a8e6;position:relative;background:#e3d9fb}
@@ -90,7 +95,7 @@
     .stub .map{grid-column:span 2}
     .grid4{grid-template-columns:1fr 1fr}
     .pass .main{padding:22px 20px}
-    .moon{top:5vh;right:8vw;width:48px;height:48px} .hero{padding-top:18vh} .scroll{display:none}
+    .moon{top:5vh;right:8vw;width:48px;height:48px} .hero{padding-top:18vh} .scroll{bottom:84px;width:46px;height:46px}
   }
 
   /* ---------- COUNTDOWN ---------- */
@@ -184,7 +189,7 @@
     <path fill="#34206a" d="M0 360 L110 300 L210 340 L330 270 L470 350 L600 300 L740 370 L880 290 L1010 350 L1150 300 L1290 360 L1440 310 V460 H0Z"/>
     <path fill="#140b2a" d="M0 420 L160 380 L320 410 L480 370 L640 415 L800 385 L960 420 L1120 380 L1280 410 L1440 385 V460 H0Z"/>
   </svg>
-  <a class="scroll" href="#ticket">Vé của bạn ↓</a>
+  <a class="scroll" href="#ticket" aria-label="Cuộn xuống"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </header>
 
 <div class="wrap">
@@ -276,7 +281,7 @@
           <button class="b no" id="copyBtn">📋 Copy ảnh</button>
           <button class="b no" id="shareBtn">📤 Chia sẻ</button>
         </div>
-        <p class="hint">Trên điện thoại: nhấn giữ ảnh để lưu · Gửi ảnh vào group để làm bằng chứng  📸</p>
+        <p class="hint">Trên điện thoại: nhấn giữ ảnh để lưu · Gửi ảnh vào group làm bằng chứng nhé 📸</p>
       </div>
     </div>
   </section>
@@ -324,11 +329,12 @@ const RULES = [
 ];
 
 const NO_MSGS = [
-  "Nhầm nút rồi 🤷",
-  "Chắc chưa? Nghĩ lại đi.",
+  "Nút này bị hỏng rồi 🤷",
+  "Bạn chắc chưa? Nghĩ lại đi.",
   "Hệ thống không chấp nhận câu trả lời này.",
+  "Bấm trượt rồi kìa 😏",
   "Vé không hoàn, không hủy nhé.",
-  "Để báo cáo chính quyền bạn không đi nhé 🥺",
+  "Thôi đi mà, vui lắm đó 🥺",
   "Lỗi 403: Không có quyền từ chối.",
 ];
 /* ============================================= */
@@ -340,6 +346,7 @@ const initials = n => n.split(" ").map(w=>w[0]).join("").toUpperCase();
 let selected = null;
 
 $("#mapBtn").href = TRIP.mapUrl;
+addEventListener("scroll", ()=> $(".scroll").classList.toggle("hide", scrollY > 80), {passive:true});
 
 /* stars */
 (function(){
@@ -418,7 +425,7 @@ no.addEventListener("click",e=>{ if(no.textContent.includes("Không")){ e.preven
 
 $("#yesBtn").onclick=accept;
 function accept(){
-  if(selected===null){ toast("Chọn tên trước đã 👀"); return; }
+  if(selected===null){ toast("Chọn tên trước đã, đừng giả vờ là người khác 👀"); return; }
   const m=MEMBERS[selected];
   $("#ask").style.display="none"; $("#done").style.display="block";
   $("#doneText").innerHTML=`<b>${m.name}</b> đã check-in thành công cho chuyến HB-1912.<br>Chức vụ trên xe: <b>${m.role}</b>.`;
