@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vé lên núi · Hòa Bình 19–20/12</title>
+<meta name="description" content="Vé một chiều (có khứ hồi) đi Hòa Bình 19–20/12. Không hoàn, không hủy, không từ chối.">
+<meta property="og:title" content="🎫 Vé lên núi: Hà Nội → Hòa Bình · 19–20/12">
+<meta property="og:description" content="Bạn đã được xếp chỗ. Check-in ngay.">
+<meta name="theme-color" content="#1a1033">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232a1a4f'/><path d='M8 82 L38 40 L52 58 L66 34 L92 82Z' fill='%23c9b8f5'/><circle cx='74' cy='22' r='9' fill='%23ffd27a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#140b2a; --deep:#1f1240; --plum:#2e1b5c; --violet:#6a4fc9; --iris:#8f78e6;
+    --lav:#c9b8f5; --mist:#ede6ff; --pink:#f3a6d6; --gold:#ffd27a;
+    --glass:rgba(255,255,255,.06); --gline:rgba(201,184,245,.18); --fg:#f3efff; --dim:#b3a8d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--fg);background:var(--night);overflow-x:hidden}
+  .script{font-family:"Dancing Script",cursive}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
+    background:linear-gradient(180deg,#140b2a 0%,#2a1757 38%,#5b3a9a 62%,#b06fb8 80%,#f3a6d6 100%);
+    display:flex;flex-direction:column;align-items:center;padding-top:14vh;text-align:center}
+  #stars{position:absolute;inset:0;width:100%;height:100%}
+  .moon{position:absolute;top:11vh;right:14vw;width:74px;height:74px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#fff6db,#ffd27a 60%,#f0b85a);
+    box-shadow:0 0 40px 10px rgba(255,210,122,.35),0 0 120px 30px rgba(255,210,122,.12)}
+  .moon::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(200,150,60,.25);top:22px;left:40px}
+  .kicker{position:relative;z-index:2;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--lav);font-weight:600}
+  .hero h1{position:relative;z-index:2;font-weight:900;font-size:clamp(54px,12vw,132px);line-height:.92;letter-spacing:-2px;margin-top:14px;
+    background:linear-gradient(180deg,#fff 30%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 10px 40px rgba(143,120,230,.35)}
+  .hero .tag{position:relative;z-index:2;font-size:clamp(30px,5vw,46px);color:var(--gold);margin-top:6px;transform:rotate(-3deg)}
+  .hero .date{position:relative;z-index:2;margin-top:18px;display:inline-flex;gap:10px;align-items:center;padding:9px 18px;border-radius:999px;
+    background:rgba(20,11,42,.45);border:1px solid var(--gline);backdrop-filter:blur(6px);font-weight:600;font-size:15px}
+  .hero .date i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;z-index:1}
+  .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:var(--mist);font-size:12px;letter-spacing:3px;
+    text-transform:uppercase;text-decoration:none;opacity:.8;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  section{padding:70px 0 10px;position:relative}
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--iris);font-weight:700}
+  h2{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-1px;margin:6px 0 24px;line-height:1.1}
+  h2 .script{color:var(--pink);font-weight:700;font-size:1.1em}
+  .glass{background:var(--glass);border:1px solid var(--gline);border-radius:20px;backdrop-filter:blur(10px)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- BOARDING PASS ---------- */
+  .pass{display:grid;grid-template-columns:1fr 210px;background:var(--mist);color:var(--deep);border-radius:22px;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);overflow:hidden;margin-top:-90px;z-index:5}
+  .pass .main{padding:26px 30px 24px;position:relative}
+  .pass .stub{padding:26px 22px;border-left:2px dashed #b9a8e6;position:relative;background:#e3d9fb}
+  .pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--night)}
+  .pass .stub::before{top:-13px} .pass .stub::after{bottom:-13px}
+  .ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--violet)}
+  .ph b{background:var(--deep);color:var(--mist);padding:4px 10px;border-radius:6px;letter-spacing:1px}
+  .route{display:flex;align-items:center;gap:16px;margin:20px 0 18px}
+  .route .city .code{font-size:clamp(40px,7vw,60px);font-weight:900;letter-spacing:-1px;line-height:1}
+  .route .city .nm{font-size:13px;color:#6b5aa0;font-weight:600}
+  .route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,#9b86de 0 8px,transparent 8px 14px);position:relative}
+  .route .line span{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:24px;background:var(--mist);padding:0 6px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
+  .kv .k{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#7c6bb4;font-weight:700}
+  .kv .v{font-size:16px;font-weight:700;margin-top:2px}
+  .kv .v small{display:block;font-size:12px;font-weight:500;color:#6b5aa0}
+  .barcode{height:56px;margin-top:20px;border-radius:4px;
+    background:repeating-linear-gradient(90deg,var(--deep) 0 2px,transparent 2px 4px,var(--deep) 4px 7px,transparent 7px 8px,var(--deep) 8px 9px,transparent 9px 13px)}
+  .stub .kv{margin-bottom:14px}
+  .stub .map{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--violet);border-radius:12px;padding:12px 10px;font-weight:700;font-size:14px;
+    box-shadow:0 8px 20px rgba(106,79,201,.35);transition:transform .15s}
+  .stub .map:hover{transform:translateY(-2px)}
+  .boarded{position:absolute;right:40px;bottom:58px;transform:rotate(-14deg) scale(2.5);opacity:0;border:4px solid #23a06b;color:#23a06b;font-weight:900;
+    letter-spacing:3px;padding:6px 14px;border-radius:8px;font-size:22px;pointer-events:none;transition:all .35s cubic-bezier(.2,1.6,.4,1);mix-blend-mode:multiply}
+  .boarded.on{opacity:.85;transform:rotate(-14deg) scale(1)}
+  @media (max-width:720px){
+    .pass{grid-template-columns:1fr;margin-top:-60px}
+    .pass .stub{border-left:none;border-top:2px dashed #b9a8e6;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
+    .pass .stub::before,.pass .stub::after{top:-14px;left:auto}
+    .pass .stub::before{left:-13px} .pass .stub::after{right:-13px;bottom:auto}
+    .stub .map{grid-column:span 2}
+    .grid4{grid-template-columns:1fr 1fr}
+    .pass .main{padding:22px 20px}
+    .moon{top:5vh;right:8vw;width:48px;height:48px} .hero{padding-top:18vh} .scroll{display:none}
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .cd .glass{padding:22px 6px 16px;text-align:center;position:relative;overflow:hidden}
+  .cd .glass::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(closest-side,rgba(143,120,230,.35),transparent)}
+  .cd b{display:block;font-size:clamp(34px,7vw,58px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;position:relative}
+  .cd span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);position:relative}
+  .cd-note{text-align:center;margin-top:16px;font-size:26px;color:var(--pink)}
+
+  /* ---------- CREW ---------- */
+  .crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  @media (max-width:720px){ .crew{grid-template-columns:1fr 1fr;gap:10px} .pax{padding:16px 10px} .av{width:76px;height:76px} .pax .role{font-size:19px} }
+  .pax{padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative}
+  .pax:hover{transform:translateY(-4px);border-color:rgba(201,184,245,.45);background:rgba(255,255,255,.09)}
+  .pax .seat{position:absolute;top:12px;right:14px;font-size:11px;font-weight:800;color:var(--iris);letter-spacing:1px}
+  .av{width:92px;height:92px;border-radius:50%;padding:3px;background:conic-gradient(var(--pink),var(--iris),var(--gold),var(--pink));position:relative}
+  .av .in{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;font-weight:800;border:3px solid var(--deep)}
+  .av img{width:100%;height:100%;object-fit:cover;display:block}
+  .pax .nm{font-weight:800;font-size:18px}
+  .pax .role{font-size:22px;color:var(--lav);line-height:1.1}
+  .pax .st{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(243,166,214,.14);color:var(--pink)}
+  .pax .st.ok{background:rgba(35,160,107,.18);color:#6be0a8}
+
+  /* ---------- TIMELINE ---------- */
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){ .tl{grid-template-columns:1fr} .cd{gap:8px} }
+  .day{padding:22px 22px 14px}
+  .day h3{font-size:22px;font-weight:800}
+  .day .d{font-size:13px;color:var(--dim);margin-bottom:14px}
+  .day ul{list-style:none;position:relative;padding-left:22px}
+  .day ul::before{content:"";position:absolute;left:5px;top:6px;bottom:14px;width:2px;background:linear-gradient(var(--iris),var(--pink))}
+  .day li{position:relative;padding:0 0 14px}
+  .day li::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--lav);box-shadow:0 0 10px var(--iris)}
+  .day li b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- RULES ---------- */
+  .rules{list-style:none;counter-reset:r;display:grid;gap:10px}
+  .rules li{counter-increment:r;padding:16px 18px 16px 70px;position:relative;font-size:16px;line-height:1.45}
+  .rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:900;
+    background:linear-gradient(var(--lav),var(--iris));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- CHECK-IN ---------- */
+  .checkin{padding:34px 24px;text-align:center;position:relative;overflow:hidden;min-height:300px;
+    background:radial-gradient(circle at 50% 0%,rgba(143,120,230,.35),transparent 60%),var(--glass)}
+  .checkin p{color:var(--dim);margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+  .chips button{font:inherit;font-size:15px;font-weight:600;color:var(--fg);background:rgba(255,255,255,.05);border:1px solid var(--gline);
+    padding:8px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+  .chips button:hover{border-color:var(--lav)}
+  .chips button.on{background:var(--lav);color:var(--deep);border-color:var(--lav)}
+  .choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;min-height:56px}
+  .b{font:inherit;font-weight:800;font-size:16px;border:none;border-radius:999px;padding:14px 28px;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s,left .18s,top .18s}
+  .b.yes{color:var(--deep);background:linear-gradient(135deg,var(--gold),#ffb3d9);box-shadow:0 10px 30px rgba(243,166,214,.35)}
+  .b.yes:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(243,166,214,.5)}
+  .b.no{color:var(--fg);background:transparent;border:1.5px solid var(--gline)}
+  #noMsg{min-height:30px;margin-top:16px;font-size:24px;color:var(--pink)}
+  .done{display:none}
+  .done .big{font-size:clamp(40px,8vw,64px);font-weight:900;line-height:1;margin:6px 0 12px;
+    background:linear-gradient(90deg,var(--gold),var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+  .card-img{display:block;width:min(360px,100%);margin:22px auto 18px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);-webkit-touch-callout:default}
+  .card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  a.b{text-decoration:none;display:inline-block}
+  .hint{margin-top:14px;font-size:14px}
+  footer{text-align:center;color:var(--dim);font-size:13px;padding:60px 20px 40px}
+  footer .script{font-size:30px;color:var(--lav);display:block;margin-bottom:4px}
+
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--mist);color:var(--deep);font-weight:600;
+    padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .3s;z-index:60;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast{visibility:hidden} .toast.show{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <canvas id="stars"></canvas>
+  <div class="moon"></div>
+  <div class="kicker">Hội đồng ACE · Số 19-20/12/2026</div>
+  <h1>Hòa Bình</h1>
+  <div class="tag script">họp chợ họp chùa!</div>
+  <div class="date"><i></i>Thứ Bảy 19 – Chủ Nhật 20 · Tháng 12</div>
+  <svg class="mtn" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8a5fb8" opacity=".55" d="M0 250 L120 170 L230 230 L360 120 L480 210 L600 150 L720 230 L860 110 L990 200 L1110 140 L1250 220 L1360 160 L1440 200 V460 H0Z"/>
+    <path fill="#5b3a9a" opacity=".8" d="M0 300 L150 220 L260 280 L400 190 L540 290 L680 210 L800 280 L940 200 L1080 290 L1220 220 L1340 270 L1440 240 V460 H0Z"/>
+    <path fill="#34206a" d="M0 360 L110 300 L210 340 L330 270 L470 350 L600 300 L740 370 L880 290 L1010 350 L1150 300 L1290 360 L1440 310 V460 H0Z"/>
+    <path fill="#140b2a" d="M0 420 L160 380 L320 410 L480 370 L640 415 L800 385 L960 420 L1120 380 L1280 410 L1440 385 V460 H0Z"/>
+  </svg>
+  <a class="scroll" href="#ticket">Vé của bạn ↓</a>
+</header>
+
+<div class="wrap">
+  <!-- BOARDING PASS -->
+  <div class="pass reveal" id="ticket">
+    <div class="main">
+      <div class="ph"><span>🎫 Vé thương gia · Boarding pass</span><b>HẠNG VIP</b></div>
+      <div class="route">
+        <div class="city"><div class="code">HAN</div><div class="nm">Hà Nội</div></div>
+        <div class="line"><span>🚐</span></div>
+        <div class="city" style="text-align:right"><div class="code">HBH</div><div class="nm">Hòa Bình</div></div>
+      </div>
+      <div class="grid4">
+        <div class="kv"><div class="k">Khởi hành</div><div class="v">08:00<small>Thứ Bảy 19/12</small></div></div>
+        <div class="kv"><div class="k">Về</div><div class="v">Chủ Nhật<small>20/12/2026</small></div></div>
+        <div class="kv"><div class="k">Hành khách</div><div class="v">7 người<small> </small></div></div>
+        <div class="kv"><div class="k">Ghế</div><div class="v">VIP<small> </small></div></div>
+        <div class="kv"><div class="k">Trang phục</div><div class="v" style="font-size:14px">Quần, Áo, Mũ, Nón</div></div>
+        <div class="kv"><div class="k">Hành lý</div><div class="v" style="font-size:14px">Tâm hồn đẹp</div></div>
+        <div class="kv"><div class="k">Hoàn / hủy</div><div class="v" style="font-size:14px">Không hoàn </div></div>
+        <div class="kv"><div class="k">Tâm trạng</div><div class="v" style="font-size:14px">Quẩy căng</div></div>
+      </div>
+      <div class="barcode"></div>
+      <div class="boarded" id="boarded">ĐÃ CHECK-IN</div>
+    </div>
+    <div class="stub">
+      <div class="kv"><div class="k">Chuyến</div><div class="v">HB-1912</div></div>
+      <div class="kv"><div class="k">Xuất phát</div><div class="v">Nhà Mạnh</div></div>
+      <div class="kv"><div class="k">Lên xe</div><div class="v">07:45</div></div>
+      <div class="kv"><div class="k">Thời gian</div><div class="v">2N1Đ</div></div>
+      <a class="map" id="mapBtn" target="_blank" rel="noopener">📍 Mở Google Maps</a>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <section class="reveal">
+    <div class="eyebrow">Đếm ngược</div>
+    <h2>Còn bao lâu để <span class="script">quẩy?</span></h2>
+    <div class="cd">
+      <div class="glass"><b id="d">0</b><span>ngày</span></div>
+      <div class="glass"><b id="h">00</b><span>giờ</span></div>
+      <div class="glass"><b id="m">00</b><span>phút</span></div>
+      <div class="glass"><b id="s">00</b><span>giây</span></div>
+    </div>
+    <p class="cd-note script" id="cdNote"></p>
+  </section>
+
+  <!-- CREW -->
+  <section class="reveal">
+    <div class="eyebrow">Danh sách hành khách</div>
+    <h2>7 người, <span class="script">1 băng đảng</span></h2>
+    <div class="crew" id="crew"></div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="reveal">
+    <div class="eyebrow">Lịch trình dự kiến</div>
+    <h2>Kế hoạch <span class="script">(hỏi Mạnh)</span></h2>
+    <div class="tl" id="days"></div>
+  </section>
+
+  <!-- RULES -->
+  <section class="reveal">
+    <div class="eyebrow">Điều khoản hành khách</div>
+    <h2>Nội quy <span class="script">bắt buộc tuân thủ</span></h2>
+    <ol class="rules" id="rules"></ol>
+  </section>
+
+  <!-- CHECK-IN -->
+  <section class="reveal" id="rsvp-sec">
+    <div class="eyebrow">Check-in online</div>
+    <h2>Xác nhận <span class="script">lên xe</span></h2>
+    <div class="checkin glass" id="rsvp">
+      <div id="ask">
+        <p>Bạn là hành khách nào?</p>
+        <div class="chips" id="chips"></div>
+        <div class="choices">
+          <button class="b yes" id="yesBtn">✨ Check-in, đi luôn!</button>
+          <button class="b no" id="noBtn">Không đi</button>
+        </div>
+        <div id="noMsg" class="script"></div>
+      </div>
+      <div class="done" id="done">
+        <div class="big">Hẹn gặp trên núi!</div>
+        <p id="doneText" style="color:var(--fg);font-size:18px"></p>
+        <img id="cardImg" class="card-img" alt="Vé check-in">
+        <div class="card-actions">
+          <a class="b yes" id="dlBtn">⬇️ Tải ảnh</a>
+          <button class="b no" id="copyBtn">📋 Copy ảnh</button>
+          <button class="b no" id="shareBtn">📤 Chia sẻ</button>
+        </div>
+        <p class="hint">Trên điện thoại: nhấn giữ ảnh để lưu · Gửi ảnh vào group để làm bằng chứng  📸</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer><span class="script">Hòa Bình, 19–20/12</span>Rảnh nên làm cái này 🌟</footer>
+
+<script>
+/* ================= EDIT HERE ================= */
+const TRIP = {
+  start: "2026-12-19T08:00:00+07:00",
+  end:   "2026-12-20T20:00:00+07:00",
+  mapUrl: "https://maps.app.goo.gl/2SkTCBk7LYeaRGid8",
+};
+
+// avatar: put a photo at avatars/<file>; if missing, a placeholder is shown
+const MEMBERS = [
+  { name:"Đức",       avatar:"avatars/duc.jpg",       role:"Tài xế Grabesm" },
+  { name:"Mạnh",      avatar:"avatars/manh.jpg",      role:"Mạnh Mama " },
+  { name:"Huy",       avatar:"avatars/huy.jpg",       role:"Thợ nói xàm lon" },
+  { name:"Khánh Linh",avatar:"avatars/khanhlinh.jpg", role:"Đàn em mới gia nhập" },
+  { name:"Trúc Linh", avatar:"avatars/truclinh.jpg",  role:"Dược sĩ đa cấp" },
+  { name:"Ánh",       avatar:"avatars/anh.jpg",       role:"Vua trò chơi" },
+  { name:"Ngọc",      avatar:"avatars/ngoc.jpg",      role:"Chuyên viên sống ảo" },
+];
+
+const DAYS = [
+  { title:"Ngày 1", date:"Thứ Bảy · 19/12", items:[
+    ["08:00","Tập trung, xuất phát từ Hà Nội"],
+    ["Trưa","Ăn xong ngủ"],
+    ["Chiều","Ngủ dậy đi chơi"],
+    ["Tối","Đi chơi xong về ăn"],
+  ]},
+  { title:"Ngày 2", date:"Chủ Nhật · 20/12", items:[
+    ["Sáng","Dậy xong ăn"],
+    ["Trưa","Ăn xong về"],
+    // ["Chiều","Về Hà Nội"],
+    // ["Tối","Về nhà, đăng ảnh, khóc vì phải đi làm"],
+  ]},
+];
+
+const RULES = [
+  "Nhớ 5 điều bác Hồ dạy.",
+  "Hết rồi."
+];
+
+const NO_MSGS = [
+  "Nhầm nút rồi 🤷",
+  "Chắc chưa? Nghĩ lại đi.",
+  "Hệ thống không chấp nhận câu trả lời này.",
+  "Vé không hoàn, không hủy nhé.",
+  "Để báo cáo chính quyền bạn không đi nhé 🥺",
+  "Lỗi 403: Không có quyền từ chối.",
+];
+/* ============================================= */
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const GRADS = [["#6a4fc9","#f3a6d6"],["#8f78e6","#ffd27a"],["#4b2f9e","#8f78e6"],["#b06fb8","#ffd27a"],["#5b3a9a","#f3a6d6"],["#6a4fc9","#c9b8f5"],["#a35fc0","#f3a6d6"]];
+const initials = n => n.split(" ").map(w=>w[0]).join("").toUpperCase();
+let selected = null;
+
+$("#mapBtn").href = TRIP.mapUrl;
+
+/* stars */
+(function(){
+  const cv=$("#stars"), ctx=cv.getContext("2d"); let st=[];
+  function size(){ cv.width=cv.offsetWidth*devicePixelRatio; cv.height=cv.offsetHeight*devicePixelRatio;
+    st=Array.from({length:Math.floor(cv.width*cv.height/9000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height*.7,
+      r:(Math.random()*1.3+.3)*devicePixelRatio,p:Math.random()*6.28,s:.01+Math.random()*.03})); }
+  size(); addEventListener("resize",size);
+  let shoot=null;
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    st.forEach(s=>{ s.p+=s.s; ctx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p)); ctx.fillStyle="#fff";
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.28); ctx.fill(); });
+    if(!shoot && Math.random()<.004) shoot={x:Math.random()*cv.width*.7,y:Math.random()*cv.height*.3,l:0};
+    if(shoot){ shoot.l+=14*devicePixelRatio; ctx.globalAlpha=Math.max(0,1-shoot.l/(500*devicePixelRatio));
+      const g=ctx.createLinearGradient(shoot.x+shoot.l,shoot.y+shoot.l*.4,shoot.x+shoot.l-120,shoot.y+shoot.l*.4-48);
+      g.addColorStop(0,"#fff"); g.addColorStop(1,"transparent"); ctx.strokeStyle=g; ctx.lineWidth=2*devicePixelRatio;
+      ctx.beginPath(); ctx.moveTo(shoot.x+shoot.l,shoot.y+shoot.l*.4); ctx.lineTo(shoot.x+shoot.l-120,shoot.y+shoot.l*.4-48); ctx.stroke();
+      if(shoot.l>500*devicePixelRatio) shoot=null; }
+    ctx.globalAlpha=1; requestAnimationFrame(draw);
+  })();
+})();
+
+/* countdown */
+const start = new Date(TRIP.start), end = new Date(TRIP.end);
+function tick(){
+  const now=new Date(), diff=Math.max(0,start-now), days=diff/864e5;
+  $("#d").textContent=Math.floor(days); $("#h").textContent=pad(Math.floor(diff/36e5)%24);
+  $("#m").textContent=pad(Math.floor(diff/6e4)%60); $("#s").textContent=pad(Math.floor(diff/1e3)%60);
+  $("#cdNote").textContent =
+    now > end ? "Chào mừng ace về nhà. Giờ là lúc đăng ảnh 😭" :
+    now >= start ? "Đang đi chơi! Không làm phiền!! 🏔️" :
+    days < 1 ? "Mai đi rồi! Ngủ kĩ nhé!!!" :
+    days < 3 ? "Sắp đi rồi, xin nghỉ chưa?" : "Vẫn kịp chuẩn bị một tâm hồn đẹp 😎";
+}
+tick(); setInterval(tick,1000);
+
+/* crew */
+MEMBERS.forEach((m,i)=>{
+  const [a,b]=GRADS[i%GRADS.length], c=document.createElement("div");
+  c.className="pax glass";
+  c.innerHTML=`<span class="seat">${String.fromCharCode(65+Math.floor(i/4))}${i%4+1}</span>
+    <div class="av"><div class="in" style="background:linear-gradient(135deg,${a},${b})">
+      <img src="${m.avatar}" alt="${m.name}" onerror="const p=this.parentElement;this.remove();p.textContent='${initials(m.name)}'"></div></div>
+    <div class="nm">${m.name}</div><div class="role script">${m.role}</div>
+    <div class="st" data-i="${i}">Chưa check-in</div>`;
+  c.onclick=()=>toast(`${m.name} · ${m.role} · ghế ${c.querySelector(".seat").textContent}`);
+  $("#crew").appendChild(c);
+  const btn=document.createElement("button"); btn.textContent=m.name;
+  btn.onclick=()=>{ document.querySelectorAll(".chips button").forEach(x=>x.classList.remove("on")); btn.classList.add("on"); selected=i; };
+  $("#chips").appendChild(btn);
+});
+
+/* timeline + rules */
+$("#days").innerHTML = DAYS.map(d=>`<div class="day glass"><h3>${d.title}</h3><div class="d">${d.date}</div><ul>${
+  d.items.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join("")}</ul></div>`).join("");
+$("#rules").innerHTML = RULES.map(r=>`<li class="glass">${r}</li>`).join("");
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* runaway No */
+const no=$("#noBtn"); let dodges=0;
+function dodge(){
+  dodges++;
+  const box=$("#rsvp").getBoundingClientRect(), b=no.getBoundingClientRect();
+  no.style.left=(Math.random()*2-1)*(box.width/2-b.width/2-10)+"px";
+  no.style.top=(Math.random()*2-1)*70+"px";
+  $("#noMsg").textContent=NO_MSGS[(dodges-1)%NO_MSGS.length];
+  if(dodges>=6) no.style.transform=`scale(${Math.max(.3,1-(dodges-5)*.15)})`;
+  if(dodges>=10){ no.textContent="✨ Đi"; no.className="b yes"; no.style.transform=""; no.removeEventListener("mouseenter",dodge); no.onclick=accept; }
+}
+no.addEventListener("mouseenter",dodge);
+no.addEventListener("click",e=>{ if(no.textContent.includes("Không")){ e.preventDefault(); dodge(); } });
+
+$("#yesBtn").onclick=accept;
+function accept(){
+  if(selected===null){ toast("Chọn tên trước đã 👀"); return; }
+  const m=MEMBERS[selected];
+  $("#ask").style.display="none"; $("#done").style.display="block";
+  $("#doneText").innerHTML=`<b>${m.name}</b> đã check-in thành công cho chuyến HB-1912.<br>Chức vụ trên xe: <b>${m.role}</b>.`;
+  const st=document.querySelector(`.st[data-i="${selected}"]`); st.textContent="✓ Đã check-in"; st.classList.add("ok");
+  $("#boarded").classList.add("on");
+  confetti();
+  makeCard(selected);
+}
+
+/* ---------- check-in card (PNG) ---------- */
+let cardBlob=null;
+const seatOf = i => String.fromCharCode(65+Math.floor(i/4)) + (i%4+1);
+const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").replace(/\s+/g,"").toLowerCase();
+const toBlob = cv => new Promise(res=>{ try{ cv.toBlob(b=>res(b),"image/png"); }catch(e){ res(null); } });
+const loadImg = src => new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; });
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function fit(c,text,font,size,maxW){ let s=size; do{ c.font=font.replace("{s}",s); s-=2; }while(c.measureText(text).width>maxW && s>14); }
+
+async function drawCard(i, withAvatar){
+  const m=MEMBERS[i], W=1080, H=1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const c=cv.getContext("2d"), F='"Be Vietnam Pro", system-ui, sans-serif', S='"Dancing Script", cursive';
+  let seed=i*97+13; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  // sky + stars + moon
+  const g=c.createLinearGradient(0,0,0,760); g.addColorStop(0,"#140b2a"); g.addColorStop(.45,"#2a1757"); g.addColorStop(.75,"#5b3a9a"); g.addColorStop(1,"#c27bc0");
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle="#fff"; for(let k=0;k<150;k++){ c.globalAlpha=.3+rnd()*.7; c.beginPath(); c.arc(rnd()*W,rnd()*520,rnd()*2+.5,0,6.28); c.fill(); } c.globalAlpha=1;
+  const mg=c.createRadialGradient(965,78,6,980,92,48); mg.addColorStop(0,"#fff6db"); mg.addColorStop(.7,"#ffd27a"); mg.addColorStop(1,"#f0b85a");
+  c.shadowColor="rgba(255,210,122,.7)"; c.shadowBlur=70; c.fillStyle=mg; c.beginPath(); c.arc(980,92,44,0,6.28); c.fill(); c.shadowBlur=0;
+  // mountains
+  [["rgba(138,95,184,.6)",[0,560,120,470,240,540,380,430,520,520,660,450,800,530,940,440,1080,500]],
+   ["#5b3a9a",[0,620,150,540,300,600,450,510,600,610,760,530,900,600,1080,540]],
+   ["#34206a",[0,690,140,630,290,670,440,600,600,680,760,620,920,690,1080,630]],
+   ["#140b2a",[0,760,200,720,400,750,600,710,800,755,1080,720]]].forEach(([col,p])=>{
+    c.fillStyle=col; c.beginPath(); c.moveTo(0,H); for(let k=0;k<p.length;k+=2) c.lineTo(p[k],p[k+1]); c.lineTo(W,H); c.closePath(); c.fill(); });
+  // header
+  c.textAlign="center"; c.fillStyle="#c9b8f5"; c.font=`700 26px ${F}`; c.fillText("HỘI ĐỒNG ACE  ·  SỐ 19-20/12/2026",W/2,118);
+  const tg=c.createLinearGradient(0,160,0,300); tg.addColorStop(.3,"#ffffff"); tg.addColorStop(1,"#c9b8f5");
+  c.fillStyle=tg; c.font=`900 156px ${F}`; c.fillText("Hòa Bình",W/2,285);
+  c.fillStyle="#ffd27a"; c.font=`700 58px ${S}`; c.fillText("họp chợ họp chùa!",W/2,368);
+  // ticket
+  const X=70, Y=470, TW=940, TH=810;
+  c.shadowColor="rgba(0,0,0,.5)"; c.shadowBlur=60; c.shadowOffsetY=20; c.fillStyle="#ede6ff"; rr(c,X,Y,TW,TH,36); c.fill();
+  c.shadowBlur=0; c.shadowOffsetY=0;
+  c.textAlign="left"; c.fillStyle="#6a4fc9"; c.font=`800 24px ${F}`; c.fillText("🎫  VÉ THƯƠNG GIA · BOARDING PASS",X+50,Y+72);
+  c.fillStyle="#1f1240"; rr(c,X+TW-210,Y+40,160,46,10); c.fill();
+  c.fillStyle="#ede6ff"; c.font=`800 22px ${F}`; c.textAlign="center"; c.fillText("HẠNG VIP",X+TW-130,Y+71);
+  // avatar
+  const ax=X+145, ay=Y+225, ar=92;
+  const ring=c.createLinearGradient(ax-ar,ay-ar,ax+ar,ay+ar); ring.addColorStop(0,"#f3a6d6"); ring.addColorStop(.5,"#8f78e6"); ring.addColorStop(1,"#ffd27a");
+  c.fillStyle=ring; c.beginPath(); c.arc(ax,ay,ar+9,0,6.28); c.fill();
+  c.fillStyle="#1f1240"; c.beginPath(); c.arc(ax,ay,ar+2,0,6.28); c.fill();
+  const [g1,g2]=GRADS[i%GRADS.length], ag=c.createLinearGradient(ax-ar,ay-ar,ax+ar,ay+ar); ag.addColorStop(0,g1); ag.addColorStop(1,g2);
+  c.save(); c.beginPath(); c.arc(ax,ay,ar-3,0,6.28); c.clip(); c.fillStyle=ag; c.fillRect(ax-ar,ay-ar,ar*2,ar*2);
+  const img = withAvatar ? await loadImg(m.avatar) : null;
+  if(img){ const s=Math.min(img.width,img.height); c.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,ax-ar,ay-ar,ar*2,ar*2); }
+  else { c.fillStyle="#fff"; c.font=`800 64px ${F}`; c.textAlign="center"; c.textBaseline="middle"; c.fillText(initials(m.name),ax,ay+4); c.textBaseline="alphabetic"; }
+  c.restore();
+  // name + role
+  c.textAlign="left"; c.fillStyle="#7c6bb4"; c.font=`700 20px ${F}`; c.fillText("HÀNH KHÁCH",X+275,Y+170);
+  c.fillStyle="#1f1240"; fit(c,m.name,`900 {s}px ${F}`,78,TW-330); c.fillText(m.name,X+275,Y+248);
+  c.fillStyle="#6a4fc9"; fit(c,m.role,`700 {s}px ${S}`,48,TW-330); c.fillText(m.role,X+275,Y+308);
+  // route
+  const ry=Y+470;
+  c.fillStyle="#1f1240"; c.font=`900 112px ${F}`; c.textAlign="left"; c.fillText("HAN",X+50,ry); c.textAlign="right"; c.fillText("HBH",X+TW-50,ry);
+  c.fillStyle="#6b5aa0"; c.font=`600 24px ${F}`; c.textAlign="left"; c.fillText("Hà Nội",X+54,ry+40); c.textAlign="right"; c.fillText("Hòa Bình",X+TW-54,ry+40);
+  c.strokeStyle="#9b86de"; c.lineWidth=4; c.setLineDash([14,12]); c.beginPath(); c.moveTo(X+330,ry-40); c.lineTo(X+TW-330,ry-40); c.stroke(); c.setLineDash([]);
+  c.fillStyle="#ede6ff"; c.fillRect(W/2-44,ry-76,88,70); c.font=`54px ${F}`; c.textAlign="center"; c.fillText("🚐",W/2,ry-20);
+  // fields
+  const fy=Y+590, colX=[0,205,450,610];
+  [["KHỞI HÀNH","08:00","Thứ Bảy 19/12"],["VỀ","Chủ Nhật","20/12/2026"],["GHẾ",seatOf(i),"Hạng VIP"],["XUẤT PHÁT","Nhà Mạnh","lên xe 07:45"]].forEach(([k,v,s2],n)=>{
+    const x=X+50+colX[n]; c.textAlign="left";
+    c.fillStyle="#7c6bb4"; c.font=`700 20px ${F}`; c.fillText(k,x,fy);
+    c.fillStyle="#1f1240"; c.font=`800 40px ${F}`; c.fillText(v,x,fy+48);
+    c.fillStyle="#6b5aa0"; c.font=`500 22px ${F}`; c.fillText(s2,x,fy+82); });
+  // barcode
+  c.fillStyle="#1f1240"; let bx=X+50; seed=i*31+7;
+  while(bx<X+TW-50){ const w=1+Math.floor(rnd()*4); c.fillRect(bx,Y+712,w,58); bx+=w+1+Math.floor(rnd()*4); }
+  // stamp
+  c.save(); c.translate(X+TW-215,Y+748); c.rotate(-0.16); c.fillStyle="rgba(237,230,255,.8)"; rr(c,-166,-46,332,92,14); c.fill();
+  c.strokeStyle="#1f9a63"; c.lineWidth=6; rr(c,-160,-40,320,80,12); c.stroke();
+  c.fillStyle="#1f9a63"; c.font=`900 42px ${F}`; c.textAlign="center"; c.textBaseline="middle"; c.fillText("ĐÃ CHECK-IN",0,4); c.restore();
+  // footer
+  c.fillStyle="#b3a8d6"; c.font=`500 24px ${F}`; c.textAlign="center"; c.textBaseline="alphabetic";
+  c.fillText("Chuyến HB-1912 · Hòa Bình · 19–20/12/2026 · 2N1Đ",W/2,1325);
+  return cv;
+}
+
+async function makeCard(i){
+  try{ await Promise.all([document.fonts.load('900 100px "Be Vietnam Pro"'),document.fonts.load('700 40px "Dancing Script"')]); }catch(e){}
+  let blob = await toBlob(await drawCard(i,true));
+  if(!blob) blob = await toBlob(await drawCard(i,false));   // avatar blocked (e.g. opened as file://) → initials
+  cardBlob = blob;
+  const url = URL.createObjectURL(blob);
+  $("#cardImg").src = url;
+  const a=$("#dlBtn"); a.href=url; a.download=`checkin-hoabinh-${slug(MEMBERS[i].name)}.png`;
+  if(!(navigator.canShare && navigator.canShare({files:[new File([blob],"x.png",{type:"image/png"})]}))) $("#shareBtn").style.display="none";
+}
+$("#copyBtn").onclick = async ()=>{
+  try{ await navigator.clipboard.write([new ClipboardItem({"image/png":cardBlob})]); toast("Đã copy ảnh! Dán vào group nhé 📋"); }
+  catch(e){ toast("Trình duyệt không cho copy ảnh — dùng nút Tải ảnh hoặc nhấn giữ ảnh"); }
+};
+$("#shareBtn").onclick = async ()=>{
+  const f=new File([cardBlob],$("#dlBtn").download,{type:"image/png"});
+  try{ await navigator.share({files:[f],title:"Check-in Hòa Bình"}); }catch(e){}
+};
+
+function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2400); }
+
+function confetti(){
+  const cv=$("#confetti"), ctx=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#c9b8f5","#8f78e6","#f3a6d6","#ffd27a","#ede6ff","#6a4fc9"], em=["⭐","✨","🏔️","💜","🌙"];
+  const ps=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,
+    r:Math.random()*6.28,vr:(Math.random()-.5)*.2,c:cols[Math.floor(Math.random()*cols.length)],e:Math.random()<.16?em[Math.floor(Math.random()*em.length)]:null,s:6+Math.random()*6}));
+  let f=0;(function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+      if(p.e){ctx.font="20px serif";ctx.fillText(p.e,0,0);}else{ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}ctx.restore();});
+    if(++f<260)requestAnimationFrame(draw);else ctx.clearRect(0,0,cv.width,cv.height);})();
+}
+</script>
+</body>
+</html>
