@@ -56,6 +56,7 @@
   .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--iris);font-weight:700}
   h2{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-1px;margin:6px 0 24px;line-height:1.1}
   h2 .script{color:var(--pink);font-weight:700;font-size:1.1em}
+  .h2-note{margin:-16px 0 22px;font-size:13px;font-style:italic;color:var(--dim)}
   .glass{background:var(--glass);border:1px solid var(--gline);border-radius:20px;backdrop-filter:blur(10px)}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -203,13 +204,13 @@
         <div class="city" style="text-align:right"><div class="code">HBH</div><div class="nm">Hòa Bình</div></div>
       </div>
       <div class="grid4">
-        <div class="kv"><div class="k">Khởi hành</div><div class="v">08:00<small>Thứ Bảy 19/12</small></div></div>
+        <div class="kv"><div class="k">Khởi hành</div><div class="v">12:00<small>Thứ Bảy 19/12</small></div></div>
         <div class="kv"><div class="k">Về</div><div class="v">Chủ Nhật<small>20/12/2026</small></div></div>
         <div class="kv"><div class="k">Hành khách</div><div class="v">7 người<small> </small></div></div>
         <div class="kv"><div class="k">Ghế</div><div class="v">VIP<small> </small></div></div>
         <div class="kv"><div class="k">Trang phục</div><div class="v" style="font-size:14px">Quần, Áo, Mũ, Nón</div></div>
         <div class="kv"><div class="k">Hành lý</div><div class="v" style="font-size:14px">Tâm hồn đẹp</div></div>
-        <div class="kv"><div class="k">Hoàn / hủy</div><div class="v" style="font-size:14px">Không hoàn </div></div>
+        <div class="kv"><div class="k">Hoàn / hủy</div><div class="v" style="font-size:14px">Không hoàn vé</div></div>
         <div class="kv"><div class="k">Tâm trạng</div><div class="v" style="font-size:14px">Quẩy căng</div></div>
       </div>
       <div class="barcode"></div>
@@ -218,7 +219,7 @@
     <div class="stub">
       <div class="kv"><div class="k">Chuyến</div><div class="v">HB-1912</div></div>
       <div class="kv"><div class="k">Xuất phát</div><div class="v">Nhà Mạnh</div></div>
-      <div class="kv"><div class="k">Lên xe</div><div class="v">07:45</div></div>
+      <div class="kv"><div class="k">Lên xe</div><div class="v">11:45</div></div>
       <div class="kv"><div class="k">Thời gian</div><div class="v">2N1Đ</div></div>
       <a class="map" id="mapBtn" target="_blank" rel="noopener">📍 Mở Google Maps</a>
     </div>
@@ -227,7 +228,7 @@
   <!-- COUNTDOWN -->
   <section class="reveal">
     <div class="eyebrow">Đếm ngược</div>
-    <h2>Còn bao lâu để <span class="script">quẩy?</span></h2>
+    <h2>Còn bao lâu để <span class="script">được quẩy?</span></h2>
     <div class="cd">
       <div class="glass"><b id="d">0</b><span>ngày</span></div>
       <div class="glass"><b id="h">00</b><span>giờ</span></div>
@@ -247,7 +248,8 @@
   <!-- TIMELINE -->
   <section class="reveal">
     <div class="eyebrow">Lịch trình dự kiến</div>
-    <h2>Kế hoạch <span class="script">(hỏi Mạnh)</span></h2>
+    <h2>Kế hoạch <span class="script">(siêu chi tiết)</span></h2>
+    <p class="h2-note">* hỏi Mạnh để biết thêm chi tiết, thằng làm đơn này không biết gì</p>
     <div class="tl" id="days"></div>
   </section>
 
@@ -300,19 +302,19 @@ const TRIP = {
 // avatar: put a photo at avatars/<file>; if missing, a placeholder is shown
 const MEMBERS = [
   { name:"Đức",       avatar:"avatars/duc.jpg",       role:"Tài xế Grabesm" },
-  { name:"Mạnh",      avatar:"avatars/manh.jpg",      role:"Mạnh Mama " },
-  { name:"Huy",       avatar:"avatars/huy.jpg",       role:"Thợ nói xàm lon" },
+  { name:"Mạnh",      avatar:"avatars/manh.jpg",      role:"SuperUltra Mama " },
+  { name:"Huy",       avatar:"avatars/huy.jpg",       role:"Thợ cãi xàm lon" },
   { name:"Khánh Linh",avatar:"avatars/khanhlinh.jpg", role:"Đàn em mới gia nhập" },
-  { name:"Trúc Linh", avatar:"avatars/truclinh.jpg",  role:"Dược sĩ đa cấp" },
+  { name:"Trúc Linh", avatar:"avatars/truclinh.jpg",  role:"Dược sĩ chuột túi" },
   { name:"Ánh",       avatar:"avatars/anh.jpg",       role:"Vua trò chơi" },
   { name:"Ngọc",      avatar:"avatars/ngoc.jpg",      role:"Chuyên viên sống ảo" },
 ];
 
 const DAYS = [
   { title:"Ngày 1", date:"Thứ Bảy · 19/12", items:[
-    ["08:00","Tập trung, xuất phát từ Hà Nội"],
-    ["Trưa","Ăn xong ngủ"],
-    ["Chiều","Ngủ dậy đi chơi"],
+    ["12:00","Tập trung, xuất phát từ Hà Nội"],
+    // ["Trưa","Ăn xong ngủ"],
+    ["Chiều","Đến nơi đi chơi"],
     ["Tối","Đi chơi xong về ăn"],
   ]},
   { title:"Ngày 2", date:"Chủ Nhật · 20/12", items:[
@@ -495,7 +497,7 @@ async function drawCard(i, withAvatar){
   c.fillStyle="#ede6ff"; c.fillRect(W/2-44,ry-76,88,70); c.font=`54px ${F}`; c.textAlign="center"; c.fillText("🚐",W/2,ry-20);
   // fields
   const fy=Y+590, colX=[0,205,450,610];
-  [["KHỞI HÀNH","08:00","Thứ Bảy 19/12"],["VỀ","Chủ Nhật","20/12/2026"],["GHẾ",seatOf(i),"Hạng VIP"],["XUẤT PHÁT","Nhà Mạnh","lên xe 07:45"]].forEach(([k,v,s2],n)=>{
+  [["KHỞI HÀNH","12:00","Thứ Bảy 19/12"],["VỀ","Chủ Nhật","20/12/2026"],["GHẾ",seatOf(i),"Hạng VIP"],["XUẤT PHÁT","Nhà Mạnh","lên xe 11:45"]].forEach(([k,v,s2],n)=>{
     const x=X+50+colX[n]; c.textAlign="left";
     c.fillStyle="#7c6bb4"; c.font=`700 20px ${F}`; c.fillText(k,x,fy);
     c.fillStyle="#1f1240"; c.font=`800 40px ${F}`; c.fillText(v,x,fy+48);
